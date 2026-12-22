@@ -39,7 +39,7 @@ export function Footer() {
             Contributing
           </a>
           <a
-            href="https://github.com/Diottodev/runic/blob/main/CHANGELOG.md"
+            href="https://github.com/Diottodev/runic/commits/main/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-foreground transition-colors"

@@ -1,0 +1,7 @@
+*
+!nginx.conf
+!web/
+web/node_modules/
+web/.env*
+web/dist/
+web/*.tsbuildinfo
