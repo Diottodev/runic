@@ -1,12 +1,15 @@
 # Runic
 
-> 91 AI & Dev skills for Claude Code, Cursor, Windsurf, VS Code, and JetBrains.  
-> Install in seconds via MCP or as a native IDE plugin.
+Search a collection of skills from your editor and load the instructions for one task at a time. The catalog on this branch contains 359 skills across 17 domains.
+
+[Browse the catalog](https://runic.nicodiotto.work/) · [Explore the MCP server](src/index.ts) · [See the integration tests](tests/catalog.test.ts)
+
+For example, ask your assistant to search for `code-review`. The server returns a ranked list. Pick a name to load the full instructions without adding the rest of the catalog to the conversation.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![npm](https://img.shields.io/npm/v/@diottodev/runic)](https://www.npmjs.com/package/@diottodev/runic)
-[![Skills](https://img.shields.io/badge/skills-91-0e7490)](.)
-[![Domains](https://img.shields.io/badge/domains-6-155e75)](.)
+[![Skills](https://img.shields.io/badge/skills-359-0e7490)](.)
+[![Domains](https://img.shields.io/badge/domains-17-155e75)](.)
 [![GitHub](https://img.shields.io/badge/GitHub-Diottodev-161b22?logo=github)](https://github.com/Diottodev/runic)
 
 ---
@@ -127,7 +130,15 @@ Open any JetBrains IDE (IntelliJ IDEA, WebStorm, PyCharm, GoLand...) →
 
 ### MCP distribution
 
-The `runic` npm package exposes a [Model Context Protocol](https://modelcontextprotocol.io) server. When the IDE starts a session, it spawns `npx @diottodev/runic` as a child process via stdio. The server registers all 91 skills as MCP tools — the IDE's AI can then invoke them by name or the IDE can trigger them proactively based on context.
+The `@diottodev/runic` package starts a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio. The server indexes local `SKILL.md` files and exposes a small set of tools.
+
+| Tool | Example input | Result |
+| --- | --- | --- |
+| `runic-list` | `{"domain":"engineering"}` | Skill names in one domain |
+| `runic-search` | `{"query":"code-review","limit":3}` | Ranked names and descriptions |
+| `runic-get-skill` | `{"name":"code-review"}` | The selected instructions |
+
+To check the local catalog with Node.js 22, run `npm ci` followed by `npm test` at the repository root. The tests launch the server, connect an MCP client and check search, lookup, filtering and missing names.
 
 **To publish / update on npm:**
 
@@ -163,52 +174,25 @@ cd packages/jetbrains-plugin
 
 ---
 
-## Domains & Skills
+## Domains and skills
 
-| Domain | Skills | Description |
-|--------|--------|-------------|
-| `engineering/` | 37 | Core AI & dev tools — review, debug, test, LLM ops, agents |
-| `engineering-team/` | 38 | Team skills — security, cloud, fullstack, QA, DevOps |
-| `ai-research/` | 2 | Model evaluation & benchmarks |
-| `ai-security/` | 1 | Prompt injection & hardening |
-| `research/` | 8 | Academic & market research |
-| `research-ops/` | 5 | Clinical, market, product & R&D ops |
+Use `runic-list` without a filter to see the domains and counts in your installed version. The index skips incomplete entries and duplicate names.
 
-### Engineering highlights
+| Area | Directories |
+| --- | --- |
+| Engineering | `engineering`, `engineering-team`, `superpowers` |
+| Research | `research`, `research-ops`, `ai-research`, `ai-security` |
+| Products and content | `product`, `marketing`, `content` |
+| Operations | `project-management`, `productivity`, `compliance` |
+| Business | `business`, `c-level`, `finance`, `commercial` |
 
-`code-review` · `debug-error` · `explain-code` · `generate-tests` · `git-commit` · `refactor` · `write-docs` · `llm-cost-optimizer` · `prompt-engineering` · `agent-designer` · `rag-architect` · `mcp-server-builder` · `karpathy-coder` · `chaos-engineering` · `ship-gate` · `slo-architect` · `docker-development` · `kubernetes-operator` · `terraform-patterns`
+## Project structure
 
-### Security highlights
-
-`ai-security` · `cloud-security` · `red-team` · `security-pen-testing` · `threat-detection` · `prompt-injection` · `senior-secops` · `incident-response`
-
----
-
-## Project Structure
-
-```
-runic/
-├── engineering/          # 37 core AI & dev skills
-├── engineering-team/     # 38 team role skills + security
-├── ai-research/          # 2 model evaluation skills
-├── ai-security/          # 1 AI security skill
-├── research/             # 8 research skills
-├── research-ops/         # 5 research ops skills
-│
-├── packages/
-│   ├── vscode-extension/ # VS Code / Cursor native plugin
-│   └── jetbrains-plugin/ # JetBrains IDE native plugin
-│
-├── web/                  # Landing page (React + Vite + Tailwind)
-│
-├── CLAUDE.md             # Navigation & roadmap
-├── SKILL-AUTHORING-STANDARD.md  # 10-Pattern Framework
-├── CONVENTIONS.md
-├── CONTRIBUTING.md
-└── CHANGELOG.md
-```
-
----
+- [Server](src/index.ts) loads skills, ranks results and handles MCP requests.
+- [Catalog tests](tests/catalog.test.ts) exercise the server over stdio.
+- [Web](web/) contains the React catalog.
+- [Packages](packages/) contains the editor integrations.
+- [Authoring guide](SKILL-AUTHORING-STANDARD.md) covers how to write a skill.
 
 ## Contributing
 

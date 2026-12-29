@@ -1,7 +1,7 @@
 {
   "name": "@diottodev/runic",
   "version": "1.1.0",
-  "description": "379 AI & Dev skills for Claude Code, Cursor, Windsurf, VS Code, and JetBrains — install via MCP.",
+  "description": "Searchable AI & Dev skills for Claude Code, Cursor, Windsurf, VS Code, and JetBrains — install via MCP.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
