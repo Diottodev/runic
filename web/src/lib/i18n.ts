@@ -9,10 +9,9 @@ export const translations = {
     },
     hero: {
       badge: 'Runic',
-      title1: 'AI & Dev skills',
-      title2: 'built for developers',
-      subtitle:
-        '303 battle-tested skills across 17 domains. Install in seconds via your IDE — code review, debugging, LLM cost optimization, security testing, and more.',
+      title1: 'Find a skill',
+      title2: 'in your editor',
+      subtitle: 'Search for a task like reviewing an API or testing a checkout. Runic returns a shortlist and sends your editor the instructions you select.',
       cta_install: 'Install now',
       cta_browse: 'Browse skills',
       stat_domains: 'Domains',
@@ -21,39 +20,32 @@ export const translations = {
     },
     features: {
       eyebrow: 'Why runic',
-      title: 'Skills that actually work',
-      subtitle:
-        'Not just prompts. A structured library built on patterns that produce reliable, production-grade output.',
+      title: 'From search to code review',
+      subtitle: 'Open a change in your editor and ask for a review. Here is one way to use Runic.',
       items: [
         {
-          title: '10-Pattern Framework',
-          description:
-            'Every skill follows a consistent structure: practitioner voice, multi-mode workflows, proactive triggers, and quality loop.',
+          title: 'Find a skill',
+          description: 'Search for code-review with runic-search and compare the names and descriptions.',
         },
         {
-          title: 'Root cause, not symptoms',
-          description:
-            'Skills go beyond surface answers. Debug finds root cause. Review finds real bugs. Docs explain the why, not the what.',
+          title: 'Load the instructions',
+          description: 'Use runic-get-skill to load the full text of the skill you picked.',
         },
         {
-          title: 'Multi-IDE — MCP',
-          description:
-            'Install via MCP across Claude Code, Cursor, Windsurf, VS Code, and JetBrains. One install, five IDEs.',
+          title: 'Check a real example',
+          description: 'For a checkout change, ask where the server calculates shipping and validates the final price.',
         },
         {
-          title: 'AI & Dev focused',
-          description:
-            'Zero bloat. 303 skills across 17 domains for engineers, product, marketing, and executive teams. Production-grade, no fluff.',
+          title: 'Test the fix',
+          description: 'Use generate-tests to cover a discount, a shipping fee and an item that just sold out.',
         },
         {
-          title: 'Proactive triggers',
-          description:
-            'Skills surface issues without being asked — hardcoded secrets, missing tests, injection risks, cost spikes.',
+          title: 'Browse by domain',
+          description: 'This page features a selection of skills. Use runic-list in your editor to see every skill in your installed version.',
         },
         {
-          title: 'Open source, MIT',
-          description:
-            'Fork it, extend it, contribute back. Add skills following the same 10-Pattern Standard. PRs welcome.',
+          title: 'Make it your own',
+          description: 'Each skill is a Markdown file. Open the source on GitHub and adapt it to your team.',
         },
       ],
     },
@@ -98,7 +90,7 @@ export const translations = {
         {
           icon: '🔄',
           title: 'Always up to date',
-          description: 'npx always fetches the latest version. No manual updates required.',
+          description: 'See the published package on npm and check the version installed in your project.',
         },
       ],
     },
@@ -134,7 +126,7 @@ export const translations = {
       ],
     },
     footer: {
-      tagline: 'Runic — 303 skills across 17 domains for teams who ship.',
+      tagline: 'Runic · A searchable catalog of skills for your editor.',
       made_with: 'MIT License',
     },
   },
@@ -147,10 +139,9 @@ export const translations = {
     },
     hero: {
       badge: 'Runic',
-      title1: 'Skills de IA & Dev',
-      title2: 'feitas para desenvolvedores',
-      subtitle:
-        '303 skills testadas em batalha em 17 domínios. Instale em segundos via sua IDE — code review, debug, otimização de LLM, testes de segurança e muito mais.',
+      title1: 'Skills para usar',
+      title2: 'no seu editor',
+      subtitle: 'Busque uma tarefa, como revisar uma API ou testar um checkout. O Runic mostra as opções e envia ao editor as instruções da skill escolhida.',
       cta_install: 'Instalar agora',
       cta_browse: 'Ver skills',
       stat_domains: 'Domínios',
@@ -159,39 +150,32 @@ export const translations = {
     },
     features: {
       eyebrow: 'Por que runic',
-      title: 'Skills que realmente funcionam',
-      subtitle:
-        'Não são só prompts. Uma biblioteca estruturada com padrões que produzem saída confiável e de nível produção.',
+      title: 'Da busca à revisão de código',
+      subtitle: 'Abra uma alteração no editor e peça uma revisão. Veja como o Runic ajuda em cada etapa.',
       items: [
         {
-          title: 'Framework de 10 Padrões',
-          description:
-            'Cada skill segue uma estrutura consistente: voz de especialista, fluxos multi-modo, gatilhos proativos e loop de qualidade.',
+          title: 'Encontre uma skill',
+          description: 'Use runic-search com o termo code-review para comparar os resultados pelo nome e pela descrição.',
         },
         {
-          title: 'Causa raiz, não sintomas',
-          description:
-            'As skills vão além das respostas superficiais. Debug encontra a causa raiz. Review encontra bugs reais. Docs explicam o porquê.',
+          title: 'Escolha o que carregar',
+          description: 'Com runic-get-skill, o assistente recebe as instruções completas apenas da opção que você escolheu.',
         },
         {
-          title: 'Multi-IDE — MCP',
-          description:
-            'Instale via MCP no Claude Code, Cursor, Windsurf, VS Code e JetBrains. Uma instalação, cinco IDEs.',
+          title: 'Confira um caso concreto',
+          description: 'Em um checkout, por exemplo, peça para conferir onde o servidor calcula o frete e valida o preço final.',
         },
         {
-          title: 'Focado em IA & Dev',
-          description:
-            'Zero inchaço. 303 skills em 17 domínios para engenheiros, produto, marketing e executivos. Nível produção, sem enrolação.',
+          title: 'Teste a correção',
+          description: 'Use generate-tests para cobrir um pedido com desconto, outro com frete e uma tentativa de compra sem estoque.',
         },
         {
-          title: 'Gatilhos proativos',
-          description:
-            'As skills levantam problemas sem serem chamadas — secrets no código, testes faltando, riscos de injeção, picos de custo.',
+          title: 'Explore por área',
+          description: 'Esta página reúne uma seleção de skills. Para conferir o catálogo da versão instalada, use runic-list no editor.',
         },
         {
-          title: 'Open source, MIT',
-          description:
-            'Faça fork, estenda, contribua de volta. Adicione skills seguindo o mesmo Padrão de 10 Padrões. PRs são bem-vindos.',
+          title: 'Adapte ao seu projeto',
+          description: 'Cada skill é um arquivo Markdown. Consulte o código no GitHub e ajuste as instruções às regras da sua equipe.',
         },
       ],
     },
@@ -236,7 +220,7 @@ export const translations = {
         {
           icon: '🔄',
           title: 'Sempre atualizado',
-          description: 'O npx sempre busca a versão mais recente. Sem atualizações manuais.',
+          description: 'Consulte o pacote no npm e confira a versão instalada no projeto.',
         },
       ],
     },
@@ -272,7 +256,7 @@ export const translations = {
       ],
     },
     footer: {
-      tagline: 'Runic — 303 skills em 17 domínios para times que entregam.',
+      tagline: 'Runic · Catálogo de skills para o seu editor.',
       made_with: 'Licença MIT',
     },
   },
